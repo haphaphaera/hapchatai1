@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>hapChatAI — Chat & Call</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div id="app" class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🎭</div>
+        <div>
+          <h1>hapChatAI</h1>
+          <div class="small">Chat • Call • Create</div>
+        </div>
+      </div>
+
+      <div id="authBox" class="card">
+        <input id="email" type="email" placeholder="Email" />
+        <input id="password" type="password" placeholder="Password" />
+        <div class="row">
+          <button id="loginBtn" class="btn primary">Login</button>
+          <button id="registerBtn" class="btn">Register</button>
+        </div>
+        <button id="logoutBtn" class="btn danger hidden">Logout</button>
+      </div>
+
+      <div class="card small">
+        <button id="startCamBtn" class="btn">Start Camera</button>
+        <button id="createRoomBtn" class="btn">Create Room</button>
+        <input id="roomName" placeholder="Room name (optional)" />
+      </div>
+
+      <div class="card rooms">
+        <h3>Rooms</h3>
+        <div id="roomsList"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="media card">
+        <div class="videoCol">
+          <div class="videoWrap">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="caption">You</div>
+          </div>
+          <div class="videoWrap">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div class="caption" id="remoteLabel">Remote</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <input id="callIdInput" placeholder="Call ID (paste to join)" />
+          <div class="row">
+            <button id="createCallBtn" class="btn primary">Create Call</button>
+            <button id="joinCallBtn" class="btn">Join Call</button>
+            <button id="hangupBtn" class="btn danger">Hang Up</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat card">
+        <div id="messages" class="messages"></div>
+        <div class="inputRow">
+          <input id="messageInput" placeholder="Type a message..." />
+          <button id="sendBtn" class="btn primary">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
